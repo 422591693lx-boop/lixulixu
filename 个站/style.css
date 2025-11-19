@@ -1,0 +1,274 @@
+/* 全局基础样式：清零边距，设置字体与背景图 */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  /* 使用首页那张蓝天白云图片作为背景 */
+  background-image: url('images/imageshome-sky.jpg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'SF Pro Text',
+    'Helvetica Neue', Arial, sans-serif;
+  color: #ffffff;
+  cursor: none; /* 隐藏系统鼠标指针 */
+  overflow: hidden;
+}
+
+/* 主区域布局：类似 Apple 官网的居中 hero */
+.hero {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 32px 48px;
+  background: radial-gradient(
+      circle at top left,
+      rgba(255, 255, 255, 0.18),
+      transparent 55%
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.08),
+      rgba(0, 0, 0, 0.35)
+    ); /* 覆盖一层渐变，保证文字可读性 */
+}
+
+.hero-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.nav {
+  display: flex;
+  gap: 24px;
+}
+
+.nav-link {
+  position: relative;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  padding-bottom: 4px;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.9);
+  transition: width 0.2s ease-out;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.hero-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hero-text {
+  max-width: 640px;
+}
+
+.hero-text h1 {
+  font-size: clamp(36px, 5vw, 56px);
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+.hero-subtitle {
+  font-size: 18px;
+  letter-spacing: 0.15em;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.92);
+  margin-bottom: 32px;
+  text-transform: uppercase;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+}
+
+.primary-btn,
+.ghost-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 12px 28px;
+  border: none;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(18px);
+  transition: transform 0.2s ease-out, box-shadow 0.2s ease-out,
+    background 0.2s ease-out, color 0.2s ease-out;
+  animation: soft-pulse 6s ease-in-out infinite;
+}
+
+.primary-btn {
+  background: #ffffff;
+  color: #2b2b2b;
+  box-shadow: 0 14px 40px rgba(255, 255, 255, 0.35);
+  text-decoration: none;
+}
+
+.primary-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 18px 46px rgba(255, 255, 255, 0.5);
+}
+
+.nav-link {
+  animation: soft-pulse 8s ease-in-out infinite;
+}
+
+.nav-link:hover {
+  transform: translateY(-2px);
+}
+
+@keyframes soft-pulse {
+  0% {
+    transform: translateY(0) scale(1);
+    filter: drop-shadow(0 0 0 rgba(255, 255, 255, 0));
+  }
+  50% {
+    transform: translateY(-2px) scale(1.02);
+    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.25));
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    filter: drop-shadow(0 0 0 rgba(255, 255, 255, 0));
+  }
+}
+
+.sound-toggle {
+  position: fixed;
+  right: 32px;
+  bottom: 32px;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease,
+    background 0.2s ease;
+  animation: soft-pulse 7s ease-in-out infinite;
+}
+
+.sound-toggle svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: #1f1f1f;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sound-toggle .speaker {
+  fill: #1f1f1f;
+  stroke: none;
+}
+
+.sound-toggle .wave {
+  opacity: 0.25;
+}
+
+.sound-toggle .wave.outer {
+  opacity: 0.45;
+}
+
+.sound-toggle.is-playing {
+  background: rgba(255, 255, 255, 1);
+  box-shadow: 0 18px 40px rgba(255, 199, 134, 0.55);
+}
+
+.sound-toggle.is-playing svg {
+  stroke: #ff9f5a;
+}
+
+.sound-toggle.is-playing .speaker {
+  fill: #ff9f5a;
+}
+
+.sound-toggle.is-playing .wave {
+  opacity: 0.8;
+}
+
+/* 阳光光标效果 */
+.sun-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  pointer-events: none; /* 不影响点击事件 */
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.85);
+  transform: translate3d(-50%, -50%, 0);
+  opacity: 0;
+  transition: opacity 0.2s ease-out;
+  z-index: 1000;
+}
+
+/* 在可交互元素上，光标稍微缩小一点，模拟聚焦感 */
+button:hover ~ #sun-cursor,
+a:hover ~ #sun-cursor {
+  /* 由于 HTML 结构中 cursor 在前，这个选择器在当前结构中暂时无法生效
+     这里只是保留写法说明。如需更细致效果可以在 JS 中根据 hover 元素动态调整。 */
+}
+
+/* 移动端：显示系统光标 / 或者直接关闭自定义光标 */
+@media (max-width: 768px) {
+  body {
+    cursor: auto;
+    overflow: auto;
+  }
+
+  .sun-cursor {
+    display: none;
+  }
+}
+
+

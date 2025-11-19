@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>李旭 · 个人简介</title>
+    <!-- 内页背景使用粉紫晚霞图，样式定义在 inner.css 中 -->
+    <link rel="stylesheet" href="inner.css" />
+  </head>
+  <body class="inner-body">
+    <div class="sun-cursor" id="sun-cursor"></div>
+    <audio
+      id="bg-music"
+      loop
+      src="背景音乐/克林-mp3.mp3"
+    >
+      您的浏览器不支持 audio 标签。
+    </audio>
+
+    <header class="inner-header">
+      <div class="brand">
+        <span class="brand-logo">LX</span>
+        <span class="brand-text">Bright & Calm</span>
+      </div>
+      <nav class="inner-nav">
+        <a href="index.html" class="nav-link">返回首页</a>
+      </nav>
+    </header>
+
+    <main class="profile-tabs">
+      <div class="tab-controls">
+        <button class="tab-btn is-active" data-target="info">个人信息</button>
+        <button class="tab-btn" data-target="intro">自我介绍</button>
+        <button class="tab-btn" data-target="advantages">个人优势</button>
+        <button class="tab-btn" data-target="experience">工作经历</button>
+        <button class="tab-btn" data-target="portfolio">作品集</button>
+        <button class="tab-btn" data-target="contact">联系我</button>
+      </div>
+
+      <!-- 板块 1：个人信息 -->
+      <section class="section-card tab-panel is-active info-card" id="info">
+        <div class="card-title">
+          <span>01</span>
+          <h2>个人信息</h2>
+        </div>
+
+        <div class="info-grid">
+          <figure class="avatar">
+            <img
+              src="真人头像/01b489fba29164e55bd42f5e7e2fff96.jpg"
+              alt="李旭的头像"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="avatar-fallback">李旭</div>
+            <figcaption>李旭 · AI训练师</figcaption>
+          </figure>
+
+          <ul class="info-list">
+            <li><strong>姓名：</strong>李旭</li>
+            <li><strong>性别：</strong>女</li>
+            <li><strong>年龄：</strong>23</li>
+            <li><strong>手机号：</strong>19975214766</li>
+            <li><strong>邮箱：</strong><a href="mailto:422591693@qq.com">422591693@qq.com</a></li>
+            <li><strong>求职岗位：</strong>AI训练师</li>
+            <li><strong>籍贯：</strong>黑龙江省齐齐哈尔市</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 板块 2：自我介绍 -->
+      <section class="section-card tab-panel intro-card" id="intro">
+        <div class="card-title">
+          <span>02</span>
+          <h2>自我介绍</h2>
+        </div>
+        <p>
+          我叫李旭，来自黑龙江省齐齐哈尔市，今年 23 岁。我有两年 AI 训练师工作经验，参与过文本图片相关项目，擅长撰写规则文档和制定标注体系，能为模型训练提供高质量数据支撑。期间管理 20 人标注团队，处理各类数据近 40 万条，项目交付准确率多次超出预设标准。我熟练运用主流 AI 工具，还通过 AI IDE 工具撰写脚本赋能团队，有效提升整体效率与质量。工作之余我始终关注 AI 行业前沿动态，常钻研前沿信息并对主流模型产品做分析，保持对新鲜技术的敏感度。
+        </p>
+      </section>
+
+      <!-- 板块 3：个人优势（示例条目，可后续替换为真实内容） -->
+      <section class="section-card tab-panel advantages-card" id="advantages">
+        <div class="card-title">
+          <span>03</span>
+          <h2>个人优势</h2>
+        </div>
+        <ul class="tag-list">
+          <li>
+            核心能力与经验：2 年模型训练经验，参与文本与图片项目，擅长撰写规则文档、制定标注体系，为模型训练提供高质量数据。
+          </li>
+          <li>
+            团队管理与协作：管理 20 人标注团队，累计处理数据近 40 万条，项目交付准确率多次超出预设标准。
+          </li>
+          <li>
+            AI 工具提效：善用主流 AI 工具与 AI IDE 编写脚本，持续为团队提效，提升整体交付效率与质量。
+          </li>
+          <li>
+            行业前沿探索：主动关注 AI 行业前沿信息，对主流模型产品做分析，对新技术保持敏锐嗅觉与持续学习习惯。
+          </li>
+        </ul>
+      </section>
+
+      <!-- 板块 4：工作经历（分为实习与正式工作） -->
+      <section class="section-card tab-panel experience-card" id="experience">
+        <div class="card-title">
+          <span>04</span>
+          <h2>工作经历</h2>
+        </div>
+        <div class="experience-columns">
+          <!-- 实习经历 -->
+          <div class="experience-block">
+            <h3 class="experience-title">实习经历</h3>
+            <div class="timeline">
+              <article class="timeline-item">
+                <div class="timeline-badge">2023.06 - 2024.03</div>
+                <h3>数据标注实习 · 作业帮</h3>
+                <p>
+                  负责将口语题库转化为 AI 可理解的标准化数据：日均完成 300+ 题分类、纠正 OCR 识别错误并补充知识点标注，整体准确率达 98%。通过整理和分析上百条 Badcase，不断优化标注规则，帮助大模型在实际业务场景中“越学越准”。
+                </p>
+              </article>
+            </div>
+          </div>
+
+          <!-- 正式工作 -->
+          <div class="experience-block">
+            <h3 class="experience-title">正式工作</h3>
+            <div class="timeline">
+              <article class="timeline-item">
+                <div class="timeline-badge">2024.07 - 2025.10</div>
+                <h3>AI 训练师 · 苏州迈通医疗有限公司</h3>
+                <p>
+                  在「白小安健康管家」项目中，从 0 搭建 30 类风湿相关医疗意图体系，把用户口语问题（如“我肚子不舒服”）标准化为可检索的专业问句（如“腹痛原因及缓解方法”），并闭环 2000 条 Badcase，帮助 AI 客服更快理解患者诉求，客服压力下降约 30%。
+                </p>
+                <p>
+                  在「医绘智通」项目中，为医生设计结构化 Prompt 与病灶图示规范，让系统可以一键生成患者看得懂的病灶示意图；基于 2000 条 Badcase 持续迭代，医学表述准确性提升约 40%，高危风险用例实现 100% 当天修复。
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 板块 5：作品集（示例卡片，可替换为真实链接） -->
+      <section class="section-card tab-panel portfolio-card" id="portfolio">
+        <div class="card-title">
+          <span>05</span>
+          <h2>作品集</h2>
+        </div>
+        <div class="portfolio-grid">
+          <article class="portfolio-item">
+            <h3>数据标注规范包</h3>
+            <p>完整的文本+图片标注规则示例，展示我制定策略与质量监控的能力。</p>
+            <a href="#" class="link-btn">查看文件</a>
+          </article>
+          <article class="portfolio-item">
+            <h3>AI 工具脚本合集</h3>
+            <p>基于 AI IDE 工具编写的辅助脚本，提高团队效率的案例集合。</p>
+            <a href="#" class="link-btn">查看脚本</a>
+          </article>
+          <article class="portfolio-item placeholder">
+            <h3>更多作品</h3>
+            <p>未来可以继续添加，例如行业分析、学习笔记等。</p>
+            <a href="#" class="link-btn">敬请期待</a>
+          </article>
+        </div>
+      </section>
+
+      <!-- 板块 6：联系我 -->
+      <section class="section-card tab-panel contact-card" id="contact">
+        <div class="card-title">
+          <span>06</span>
+          <h2>联系我</h2>
+        </div>
+        <div class="contact-cards vertical">
+          <article class="contact-item">
+            <h3>电话</h3>
+            <a href="tel:19975214766">19975214766</a>
+          </article>
+          <article class="contact-item">
+            <h3>微信</h3>
+            <p>l422591693</p>
+          </article>
+          <article class="contact-item">
+            <h3>邮箱</h3>
+            <a href="mailto:422591693@qq.com">422591693@qq.com</a>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <button
+      id="music-toggle"
+      class="sound-toggle"
+      aria-label="开启声音"
+      title="开启声音"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path class="speaker" d="M5 9v6h4l5 4V5l-5 4H5z" />
+        <path class="wave outer" d="M15.5 8.5a5 5 0 0 1 0 7" />
+        <path class="wave inner" d="M17.5 6a8 8 0 0 1 0 12" />
+      </svg>
+    </button>
+
+    <script>
+      (function () {
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        const panels = document.querySelectorAll('.tab-panel');
+
+        function activateTab(targetId) {
+          tabButtons.forEach((btn) =>
+            btn.classList.toggle('is-active', btn.dataset.target === targetId)
+          );
+          panels.forEach((panel) =>
+            panel.classList.toggle('is-active', panel.id === targetId)
+          );
+        }
+
+        tabButtons.forEach((btn) => {
+          btn.addEventListener('click', () => activateTab(btn.dataset.target));
+        });
+
+        function handleHash() {
+          const hash = window.location.hash.replace('#', '');
+          const targetExists = [...panels].some((panel) => panel.id === hash);
+          if (hash && targetExists) {
+            activateTab(hash);
+          }
+        }
+
+        handleHash();
+        window.addEventListener('hashchange', handleHash);
+      })();
+    </script>
+    <script src="cursor.js"></script>
+  </body>
+</html>
+
+

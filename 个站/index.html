@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>李旭的个站</title>
+    <!-- 说明：
+         1. 页面背景使用首页的天空图片，请将 background-image 的 URL 换成你本地的图片路径；
+         2. 鼠标使用自定义的“阳光光标”，逻辑在 cursor.js 中。 -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- 背景音乐：棱镜乐队《克林》
+         出于浏览器自动播放限制，音乐默认静音，用户点击按钮后才真正开始播放有声版本。 -->
+    <audio
+      id="bg-music"
+      loop
+      src="背景音乐/克林-mp3.mp3"
+    >
+      您的浏览器不支持 audio 标签。
+    </audio>
+
+    <!-- 阳光光标元素：通过 JS 跟随鼠标移动 -->
+    <div class="sun-cursor" id="sun-cursor"></div>
+
+    <!-- 页面主内容 -->
+    <main class="hero">
+      <header class="hero-header">
+        <div class="logo">LX</div>
+        <nav class="nav">
+          <a href="index.html" class="nav-link">首页</a>
+          <a href="inner.html#portfolio" class="nav-link">作品</a>
+          <a href="inner.html#intro" class="nav-link">关于我</a>
+        </nav>
+      </header>
+
+      <section class="hero-content">
+        <div class="hero-text">
+          <h1>欢迎来到我的世界</h1>
+          <p class="hero-subtitle">Hello</p>
+          <div class="hero-actions">
+            <a class="primary-btn" href="inner.html">进入世界</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <button
+      id="music-toggle"
+      class="sound-toggle"
+      aria-label="开启声音"
+      title="开启声音"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          class="speaker"
+          d="M5 9v6h4l5 4V5l-5 4H5z"
+        />
+        <path
+          class="wave outer"
+          d="M15.5 8.5a5 5 0 0 1 0 7"
+        />
+        <path
+          class="wave inner"
+          d="M17.5 6a8 8 0 0 1 0 12"
+        />
+      </svg>
+    </button>
+
+    <script src="cursor.js"></script>
+  </body>
+  </html>
+
+
